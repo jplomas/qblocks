@@ -57,7 +57,7 @@ chifra config --paths:
   Index : $HOME/Library/Application Support/TrueBlocks/unchained/mainnet
 ```
 
-- Next, edit a configuration file called `$CONFIG/trueBlocks.toml`. Edit this file and locate the `[chains.mainnet]` section. Add a valid RPC endpoint. If you don't know what this means, search Google.
+- Next, edit a configuration file called `$CONFIG/qblocks.toml`. Edit this file and locate the `[chains.mainnet]` section. Add a valid RPC endpoint. If you don't know what this means, search Google.
 
 ```[shell]
 [chains.mainnet]

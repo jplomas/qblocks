@@ -54,7 +54,7 @@ find . -type f -name 'go.mod' | while read -r modfile; do
     cd "$moddir" || exit
 
     if [ "$moddir" = "./sdk" ]; then isSdk=true; else isSdk=false; fi
-    if [ "$moddir" = "./chifra" ]; then isChifra=true; else isChifra=false; fi
+    if [ "$moddir" = "./qrlb" ]; then isChifra=true; else isChifra=false; fi
     if [ "$moddir" = "./dev-tools/goMaker" ]; then isGoMaker=true; else isGoMaker=false; fi
     if [ "$moddir" = "./dev-tools/testRunner" ]; then isTestRunner=true; else isTestRunner=false; fi
     if [ "$moddir" = "./khedra" ]; then isKhedra=true; else isKhedra=false; fi

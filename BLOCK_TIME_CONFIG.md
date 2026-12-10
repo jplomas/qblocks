@@ -39,7 +39,7 @@ Both now use `config.GetBlockTime(chain)` instead of hardcoded values.
 
 ### 4. Configuration
 
-Add block times to your `trueBlocks.toml`:
+Add block times to your `qblocks.toml`:
 
 ```toml
 [chains.mainnet]

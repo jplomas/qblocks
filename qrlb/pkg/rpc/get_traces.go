@@ -1,0 +1,162 @@
+// Copyright 2021 The TrueBlocks Authors. All rights reserved.
+// Modified for QRL v2.0. QRL changes copyright (c) 2026 The QRL Developers.
+// Use of this source code is governed by a license that can
+// be found in the LICENSE file.
+
+package rpc
+
+import (
+	"fmt"
+
+	"github.com/TrueBlocks/trueblocks-chifra/v6/pkg/base"
+	"github.com/TrueBlocks/trueblocks-chifra/v6/pkg/rpc/query"
+	"github.com/TrueBlocks/trueblocks-chifra/v6/pkg/types"
+	"github.com/TrueBlocks/trueblocks-chifra/v6/pkg/walk"
+)
+
+// GetTracesByBlockNumber returns a slice of traces in the given block
+func (conn *Connection) GetTracesByBlockNumber(bn base.Blknum) ([]types.Trace, error) {
+	if conn.isQRL() {
+		return conn.getQRLBlockTraces(bn)
+	}
+	traceGroup := &types.TraceGroup{
+		BlockNumber:      bn,
+		TransactionIndex: base.NOPOSN, // no tx id means we're storing the whole block
+	}
+	if err := conn.ReadFromCache(traceGroup); err == nil {
+		return traceGroup.Traces, nil
+	}
+
+	curTs := conn.GetBlockTimestamp(bn) // same for every trace
+	method := "trace_block"
+	params := query.Params{fmt.Sprintf("0x%x", bn)}
+
+	if traces, err := query.Query[[]types.Trace](conn.Chain, method, params); err != nil {
+		return []types.Trace{{
+			Action: &types.TraceAction{},
+			Result: &types.TraceResult{},
+		}}, err
+
+	} else if traces == nil || len(*traces) == 0 {
+		return []types.Trace{{
+			Action: &types.TraceAction{},
+			Result: &types.TraceResult{},
+		}}, err
+
+	} else {
+		curTx := base.NOPOSN
+
+		var traceIndex base.Tracenum
+		for i := range *traces {
+			traces := &(*traces)[i]
+			traces.Timestamp = curTs
+			if traces.Result == nil {
+				traces.Result = &types.TraceResult{}
+			}
+			traces.TransactionIndex = traces.TransactionPosition
+			if traces.TransactionIndex != base.Txnum(curTx) {
+				curTx = traces.TransactionIndex
+				traceIndex = 0
+			}
+			traces.TraceIndex = traceIndex
+			traceIndex++
+		}
+
+		traceGroup := &types.TraceGroup{
+			Traces:           *traces,
+			BlockNumber:      bn,
+			TransactionIndex: base.NOPOSN,
+		}
+
+		err = conn.WriteToCache(traceGroup, walk.Cache_Traces, curTs)
+		return *traces, err
+	}
+}
+
+// GetTracesByTransactionHash returns a slice of traces in a given transaction's hash
+func (conn *Connection) GetTracesByTransactionHash(txHash string, transaction *types.Transaction) ([]types.Trace, error) {
+	if conn.isQRL() {
+		if transaction == nil {
+			var err error
+			transaction, err = conn.getTransactionFromRpc(notAHash, base.HexToHash(txHash), 0, 0)
+			if err != nil {
+				return nil, err
+			}
+		}
+		result, err := query.Query[*qrlCallFrame](conn.Chain, "debug_traceTransaction", query.Params{txHash, map[string]string{"tracer": "callTracer"}})
+		if err != nil {
+			return nil, err
+		}
+		if *result == nil {
+			return nil, fmt.Errorf("QRL trace for %s is missing", txHash)
+		}
+		traces := []types.Trace{}
+		(*result).appendTraces(&traces, types.Trace{
+			BlockHash: transaction.BlockHash, BlockNumber: transaction.BlockNumber,
+			Timestamp: transaction.Timestamp, TransactionHash: transaction.Hash,
+			TransactionIndex: transaction.TransactionIndex, TransactionPosition: transaction.TransactionIndex,
+		}, []uint64{}, 0)
+		return traces, nil
+	}
+	if transaction != nil {
+		traceGroup := &types.TraceGroup{
+			BlockNumber:      transaction.BlockNumber,
+			TransactionIndex: transaction.TransactionIndex,
+			Traces:           make([]types.Trace, 0, len(transaction.Traces)),
+		}
+		if err := conn.ReadFromCache(traceGroup); err == nil {
+			return traceGroup.Traces, nil
+		}
+	}
+
+	method := "trace_transaction"
+	params := query.Params{txHash}
+
+	if traces, err := query.Query[[]types.Trace](conn.Chain, method, params); err != nil {
+		return []types.Trace{{
+			Action: &types.TraceAction{},
+			Result: &types.TraceResult{},
+		}}, err
+
+	} else if traces == nil || len(*traces) == 0 {
+		return []types.Trace{{
+			Action: &types.TraceAction{},
+			Result: &types.TraceResult{},
+		}}, err
+
+	} else {
+		curApp := types.Appearance{BlockNumber: uint32(^uint32(0))}
+		var traceIndex base.Tracenum
+		for i := range *traces {
+			traces := &(*traces)[i]
+			if transaction != nil {
+				traces.Timestamp = transaction.Timestamp
+			}
+			if traces.Result == nil {
+				traces.Result = &types.TraceResult{}
+			}
+			traces.TransactionIndex = traces.TransactionPosition
+			if traces.BlockNumber != base.Blknum(curApp.BlockNumber) || traces.TransactionIndex != base.Txnum(curApp.TransactionIndex) {
+				curApp = types.Appearance{
+					BlockNumber:      uint32(traces.BlockNumber),
+					TransactionIndex: uint32(traces.TransactionIndex),
+				}
+				traceIndex = 0
+			}
+			traces.TraceIndex = traceIndex
+			traceIndex++
+		}
+
+		if transaction == nil {
+			return *traces, nil
+		}
+
+		traceGroup := &types.TraceGroup{
+			BlockNumber:      transaction.BlockNumber,
+			TransactionIndex: transaction.TransactionIndex,
+			Traces:           *traces,
+		}
+		err = conn.WriteToCache(traceGroup, walk.Cache_Traces, transaction.Timestamp)
+		return *traces, err
+	}
+}

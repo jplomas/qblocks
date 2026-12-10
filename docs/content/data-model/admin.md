@@ -290,7 +290,7 @@ ChunkPins consist of the following fields:
 
 ## Chain
 
-The `chain` data model represents the configured chain data found in the `trueBlocks.toml`
+The `chain` data model represents the configured chain data found in the `qblocks.toml`
 configuration file.
 
 The following commands produce and manage Chains:

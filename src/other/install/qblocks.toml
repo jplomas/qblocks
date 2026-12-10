@@ -1,0 +1,21 @@
+[version]
+current = 'v5.0.0'
+
+[settings]
+defaultChain = 'qrl'
+
+[chains.qrl]
+chain = 'qrl'
+chainId = '1'
+rpcNamespace = 'qrl'
+rpcProviders = ['http://127.0.0.1:8545']
+symbol = 'QRL'
+blockTime = 60.0
+
+[chains.qrl.scrape]
+appsPerChunk = 2000000
+snapToGrid = 250000
+firstSnap = 2000000
+unripeDist = 28
+allowMissing = false
+channelCount = 20

@@ -78,7 +78,7 @@ find_program(GOLANGCI_LINT golangci-lint)
 if(GOLANGCI_LINT)
     # Build lint command dynamically based on what submodules exist
     set(LINT_COMMANDS "")
-    list(APPEND LINT_COMMANDS COMMAND ${GOLANGCI_LINT} run --config ${CMAKE_SOURCE_DIR}/../.golangci.yml ${CMAKE_SOURCE_DIR}/../chifra/...)
+    list(APPEND LINT_COMMANDS COMMAND ${GOLANGCI_LINT} run --config ${CMAKE_SOURCE_DIR}/../.golangci.yml ${CMAKE_SOURCE_DIR}/../qrlb/...)
     
     if(EXISTS "${CMAKE_SOURCE_DIR}/../sdk/go.mod")
         list(APPEND LINT_COMMANDS COMMAND ${GOLANGCI_LINT} run --config ${CMAKE_SOURCE_DIR}/../.golangci.yml ${CMAKE_SOURCE_DIR}/../sdk/...)
@@ -108,7 +108,7 @@ endif()
 # ----------------------------------------------------------------------------
 add_custom_target(generate
     COMMAND goMaker
-    COMMAND ${CMAKE_COMMAND} -E chdir ${REPO_DIR}/chifra make generate
+    COMMAND ${CMAKE_COMMAND} -E chdir ${REPO_DIR}/qrlb make generate
     COMMAND ${CMAKE_COMMAND} -E chdir ${REPO_DIR}/sdk make generate
     COMMAND ${CMAKE_COMMAND} -E chdir ${REPO_DIR}/examples make generate
     WORKING_DIRECTORY ${REPO_DIR}
@@ -176,8 +176,8 @@ endfunction()
 # ----------------------------------------------------------------------------
 add_subdirectory(other/install)
 
-add_go_installable_program(chifra
-    ${CMAKE_SOURCE_DIR}/../chifra ${BIN_DIR})
+add_go_installable_program(qrlb
+    ${CMAKE_SOURCE_DIR}/../qrlb ${BIN_DIR})
 
 # Only build goMaker if the submodule is present
 if(EXISTS "${CMAKE_SOURCE_DIR}/../dev-tools/goMaker/go.mod")
@@ -198,7 +198,7 @@ if(NOT WIN32)
             add_dependencies(testRunner goMaker)
         endif()
         
-        add_dependencies(chifra testRunner)
+        add_dependencies(qrlb testRunner)
     else()
         message(STATUS "testRunner submodule not found, skipping testRunner build")
     endif()
@@ -206,11 +206,11 @@ endif()
 
 # Only add dependencies if the submodules exist
 if(EXISTS "${REPO_DIR}/examples/.git" OR EXISTS "${REPO_DIR}/examples/simple/go.mod")
-    add_dependencies(examples chifra)
+    add_dependencies(examples qrlb)
 endif()
 
 if(EXISTS "${REPO_DIR}/khedra/go.mod")
-    add_dependencies(khedra chifra)
+    add_dependencies(khedra qrlb)
 endif()
 
 

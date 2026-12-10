@@ -74,7 +74,7 @@ Depending on your setup, you may get the following error message when you run so
 ```shell
   Warning: A request to your Ethereum node (http://localhost:8545) resulted
   in the following error [Could not connect to server]. Specify a valid
-  rpcProvider by editing $CONFIG/trueblocks.toml.
+  rpcProvider by editing $CONFIG/qblocks.toml.
 ```
 
 If you get this error, edit the configuration file mentioned. The file is well documented, so refer to that file for further information.

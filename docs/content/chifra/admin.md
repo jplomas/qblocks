@@ -234,7 +234,7 @@ Links:
 
 Each of the following additional configurable command line options are available.
 
-**Configuration file:** `trueBlocks.toml`  
+**Configuration file:** `qblocks.toml`
 **Configuration group:** `[scrape.<chain>]`
 
 | Item         | Type   | Default | Description / Default                                                                                                    |
@@ -297,7 +297,7 @@ more information about running the scraper and building and sharing the index of
 ### notifications
 
 The `chifra scrape` command provides a notification feature which is used primarily for `trueblocks-key`.
-To configure it, you must edit the `trueBlocks.toml` file. You may edit the configuration file with
+To configure it, you must edit the `qblocks.toml` file. You may edit the configuration file with
 `chifra config edit`. Add the following configuration items to the `[settings]` group:
 
 ```toml

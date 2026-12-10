@@ -50,7 +50,7 @@ The configuration files for `chifra` are stored in the operating system specific
 
 ## Separate files
 
-A single global configuration, called `trueBlocks.toml`, which stores all the configuration items, is located at the root of the configuration folder.
+A single global configuration, called `qblocks.toml`, which stores all the configuration items, is located at the root of the configuration folder.
 
 # The remained of this documentation is incorrect. See the configuration file itself or the source code for more information.
 
@@ -59,7 +59,7 @@ Note: As of version 2.5.2, this is no longer true.
 In addition, each individual tool may have its own configuration file with items peculuar to that tool.
 If a configuration item is found in a particular file, it applies only to that tool.
 
-If, however, one of the items documented below under `trueBlocks.toml` is found in a tool's
+If, however, one of the items documented below under `qblocks.toml` is found in a tool's
 individual config, it will override that value for that tool only.
 
 For historical reasons, the configuration files are names based on old tool names. Please see
@@ -74,7 +74,7 @@ configuration per chain.
 
 ## Configuration files
 
-<div style="padding:2px;padding-left:10px;background-color:green;color:white">trueBlocks.toml (all tools)</div>
+<div style="padding:2px;padding-left:10px;background-color:green;color:white">qblocks.toml (all tools)</div>
 
 | Item          | Description / Default                                  |
 | ------------- | ------------------------------------------------------ |

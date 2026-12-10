@@ -63,7 +63,7 @@ clean_cache() {
         echo -e "${YELLOW}Clearing cache for $address...${NC}"
     fi
     cd "$BUILD_DIR"
-    yes | ../bin/chifra export --logs "$address" "$CACHE_MODE" --max_records 1500 > /dev/null 2>&1 || true
+    yes | ../bin/qrlb export --logs "$address" "$CACHE_MODE" --max_records 1500 > /dev/null 2>&1 || true
 }
 
 # Clean up function
@@ -96,7 +96,7 @@ run_test() {
     cd "$BUILD_DIR"
     
     # Build the chifra command (run from build directory)
-    local cmd="../bin/chifra export --logs $address --max_records 1500 --output $output_file"
+    local cmd="../bin/qrlb export --logs $address --max_records 1500 --output $output_file"
     
     echo "Command: $cmd"
     echo "Environment: NEW_CODE=$NEW_CODE"
@@ -357,8 +357,8 @@ main() {
     echo ""
     
     # Check if chifra binary exists
-    if [[ ! -f "$PROJECT_ROOT/bin/chifra" ]]; then
-        echo -e "${RED}Error: chifra binary not found at $PROJECT_ROOT/bin/chifra${NC}"
+    if [[ ! -f "$PROJECT_ROOT/bin/qrlb" ]]; then
+        echo -e "${RED}Error: chifra binary not found at $PROJECT_ROOT/bin/qrlb${NC}"
         echo "Please build the project first: cd build && make"
         exit 1
     fi

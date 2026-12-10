@@ -22,7 +22,7 @@ if [ -z "$CONFIG_FILE" ]
 then
     echo "This script requires CONFIG_FILE env variable"
     echo "to be defined. It should point out to the location"
-    echo "of the default trueBlocks.toml file on your system."
+    echo "of the default qblocks.toml file on your system."
     exit 1
 fi
 
@@ -55,7 +55,7 @@ docker run \
     --rm \
     --network=host \
     --mount type=bind,source="/home/unchained",target="/home/unchained" \
-    --mount type=bind,source="$CONFIG_FILE",target="/root/.local/share/trueblocks/trueBlocks.toml" \
+    --mount type=bind,source="$CONFIG_FILE",target="/root/.local/share/trueblocks/qblocks.toml" \
     --mount type=bind,source="$HOME/test_results/$COMMIT_SHA",target="/root/test_results" \
     "$IMAGE_ID"
 RESULT=$?

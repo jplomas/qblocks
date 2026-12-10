@@ -113,7 +113,7 @@ and environment.
   - Otherwise, on Mac: `~/Library/Application Support/TrueBlocks`
   - Otherwise, you're out of luck--we only support Linux and Mac
 
-The primary or base configuration file (`trueBlocks.toml`) must exist at one
+The primary or base configuration file (`qblocks.toml`) must exist at one
 of the above locations for `chifra` to work.
 
 With the recent addition of support for multi-chain, there has arisen the need
@@ -132,7 +132,7 @@ If you are using a remote RPC such as Infura or your own local RPC at
 a different port, you will need to modify that value.
 
 As is true of all configuration values, you coudl use an environment
-variable as described above, but you may also edit `trueBlocks.toml`.
+variable as described above, but you may also edit `qblocks.toml`.
 
 The format of that file is documented [TODO: PLACE_HOLDER](#).
 

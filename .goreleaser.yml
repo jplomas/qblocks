@@ -1,6 +1,8 @@
 version: 2
+project_name: qblocks
 builds:
-  - dir: chifra
+  - dir: qrlb
+    binary: qrlb
     env:
       - CGO_ENABLED=0
     goos:
@@ -18,9 +20,6 @@ checksum:
 release:
   prerelease: "false"
   draft: false
-  github:
-    owner: trueblocks
-    name: trueblocks-core
   name_template: "{{ .Tag }} - {{ .TagSubject }}"
 changelog:
   use: github

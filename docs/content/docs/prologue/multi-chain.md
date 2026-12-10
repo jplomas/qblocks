@@ -47,11 +47,11 @@ In each case (except `mainnet`) we point to public RPC endpoints. It is likely t
 
 ## The Default Chain
 
-A new configuration item has been added to the `trueBlocks.toml` file under the `[settings]` section. That item is called `defaultChain`. The initial value is `mainnet`. After installing version 0.25.0-alpha any `chifra` command that is run without the `--chain` option will default to `defaultChain`. You may modify this and subsequently remove the `--chain` option if you wish to default to a different chain.
+A new configuration item has been added to the `qblocks.toml` file under the `[settings]` section. That item is called `defaultChain`. The initial value is `mainnet`. After installing version 0.25.0-alpha any `chifra` command that is run without the `--chain` option will default to `defaultChain`. You may modify this and subsequently remove the `--chain` option if you wish to default to a different chain.
 
 ## Adding your own chain
 
-To configure a chain or add a new one, you must edit an entry for the `chains` array in the `trueBlocks.toml` file.
+To configure a chain or add a new one, you must edit an entry for the `chains` array in the `qblocks.toml` file.
 
 Once added, you may use your new chain entry by naming it to the `--chain` option:
 
